@@ -5,6 +5,8 @@ import { v4 as uuidv4 } from "uuid";
 import { useState } from "react";
 import { TodosContext } from "./components/TodosContext";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
+import MySnackbar from "./components/MySnackbar";
+import { ToastProvider } from "./components/ToastContext";
 
 const theme = createTheme({
   Palette: {
@@ -40,20 +42,22 @@ function App() {
 
   return (
     <ThemeProvider theme={theme}>
-      <div
-        className="App"
-        style={{
-          background: "#dadadaff",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          height: "100vh",
-        }}
-      >
-        <TodosContext.Provider value={{ todos, setTodos }}>
-          <TodoList />
-        </TodosContext.Provider>
-      </div>
+      <ToastProvider>
+        <div
+          className="App"
+          style={{
+            background: "#dadadaff",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            height: "100vh",
+          }}
+        >
+          <TodosContext.Provider value={{ todos, setTodos }}>
+            <TodoList />
+          </TodosContext.Provider>
+        </div>
+      </ToastProvider>
     </ThemeProvider>
   );
 }

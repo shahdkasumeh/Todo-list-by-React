@@ -18,10 +18,10 @@
 
 @font-face {
   font-family: Italic;
-  src: url("C:\Users\toshiba\Desktop\Todo-React\Tarmeez-React-Course-74-project-add-a-new-todo\public\fonts\Lora-VariableFont_wght.ttf");
+  src: url("/public/fonts/Lora-Italic-VariableFont_wght.ttf");
 }
 
 @font-face {
   font-family: num2;
-  src: url("C:\Users\toshiba\Desktop\Todo-React\Tarmeez-React-Course-74-project-add-a-new-todo\public\fonts\Lora-Italic-VariableFont_wght.ttf");
+  src: url("/public/fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf");
 }

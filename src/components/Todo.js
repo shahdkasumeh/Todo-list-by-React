@@ -8,43 +8,26 @@ import CheckIcon from "@mui/icons-material/Check";
 import IconButton from "@mui/material/IconButton";
 import { useContext, useState } from "react";
 import { TodosContext } from "./TodosContext";
-
-//Dialog
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import DialogTitle from "@mui/material/DialogTitle";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
+import { ToastContext, useToast } from "./ToastContext";
 
 //Dialog
 
-export default function Todo({ todo, handleCheck }) {
-  const [ShowDeleteDialog, setShowDeleteDialog] = useState(false);
-  const [ShowUpdateDialog, setShowUpdateDialog] = useState(false);
+export default function Todo({ todo, showDelete, showUpdate }) {
   const [updatedTodo, setUpdatedTodo] = useState({
     title: todo.title,
     details: todo.details,
   });
 
   const { todos, setTodos } = useContext(TodosContext);
+  const { showHideToast } = useToast();
 
   //--------functions---------------
   function handleDeleteClick() {
-    setShowDeleteDialog(true);
+    showDelete(todo);
   }
 
   function handleUpdateClick() {
-    setShowUpdateDialog(true);
-  }
-
-  function handleDeleteDialogClose() {
-    setShowDeleteDialog(false);
-  }
-
-  function handleUpdateClose() {
-    setShowUpdateDialog(false);
+    showUpdate(todo);
   }
 
   function handleCheckClick() {
@@ -56,104 +39,13 @@ export default function Todo({ todo, handleCheck }) {
     });
     setTodos(updatedTodos);
     localStorage.setItem("todos", JSON.stringify(updatedTodos));
-  }
-
-  function handleDeleteConfirm() {
-    const updatedTodos = todos.filter((t) => {
-      return t.id !== todo.id;
-    });
-    setTodos(updatedTodos);
-    localStorage.setItem("todos", JSON.stringify(updatedTodos));
-  }
-
-  function handleUpdateConfirm() {
-    const updatedTodos = todos.map((t) => {
-      if (t.id === todo.id) {
-        return {
-          ...t,
-          title: updatedTodo.title,
-          details: updatedTodo.details,
-        };
-      } else {
-        return t;
-      }
-    });
-    setTodos(updatedTodos);
-    setShowUpdateDialog(false);
-    localStorage.setItem("todos", JSON.stringify(updatedTodos));
+    showHideToast("Done Successfully");
   }
 
   //---------functions---------------
 
   return (
     <>
-      {/*Delete Dialog */}
-      <Dialog
-        onClose={handleDeleteDialogClose}
-        open={ShowDeleteDialog}
-        aria-labelledby="alert-dialog-title"
-        aria-describedby="alert-dialog-description"
-      >
-        <DialogTitle id="alert-dialog-title">
-          Are you sure you want to delete?
-        </DialogTitle>
-        <DialogContent>
-          <DialogContentText id="alert-dialog-description">
-            You cannot undo the operation after it is completed.
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleDeleteDialogClose}>Undo</Button>
-          <Button autoFocus onClick={handleDeleteConfirm}>
-            Delete
-          </Button>
-        </DialogActions>
-      </Dialog>
-      {/*Delete Dialog */}
-      {/*-------------------------------------------- */}
-      {/*Update Dialog */}
-      <Dialog
-        onClose={handleUpdateClose}
-        open={ShowUpdateDialog}
-        aria-labelledby="alert-dialog-title"
-        aria-describedby="alert-dialog-description"
-      >
-        <DialogTitle id="alert-dialog-title">Update The Task:</DialogTitle>
-        <DialogContent>
-          <TextField
-            autoFocus
-            margin="dense"
-            id="Title"
-            label="Task Title"
-            fullWidth
-            variant="standard"
-            value={updatedTodo.title}
-            onChange={(e) => {
-              setUpdatedTodo({ ...updatedTodo, title: e.target.value });
-            }}
-          />
-
-          <TextField
-            margin="dense"
-            id="Details"
-            label="Task Details"
-            fullWidth
-            variant="standard"
-            value={updatedTodo.details}
-            onChange={(e) => {
-              setUpdatedTodo({ ...updatedTodo, details: e.target.value });
-            }}
-          />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleUpdateClose}>Undo</Button>
-          <Button autoFocus onClick={handleUpdateConfirm}>
-            Update
-          </Button>
-        </DialogActions>
-      </Dialog>
-      {/*Update Dialog */}
-
       <Card
         className="todoCard"
         sx={{
